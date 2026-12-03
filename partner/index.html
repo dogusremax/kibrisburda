@@ -146,7 +146,8 @@ function anaHtml() {
   var ms = S.musteriler, t = S.toplam;
   var koruma = '<div class="kart"><b>Müşteri koruması</b><div class="ince" style="color:#aeb6e6;font-size:14px;line-height:1.5;margin-top:6px">Bildirdiğiniz her müşteri adınıza <b style="color:#fff">' + S.koruma + ' gün</b> korunur. Aynı kişiyi başka bir ofis bildiremez; müşteri yalnızca sizin listenizde görünür.</div></div>';
   var h = '<h1>Merhaba ' + esc(((S.partner && S.partner.yetkili) || '').split(' ')[0]) + '</h1><p class="alt">Müşterinizi bildirin, sunum, Kıbrıs gezisi ve satışı biz yürütelim.</p>';
-  h += '<button class="btn" id="bildirGit" style="margin-bottom:14px">Müşteri bildir</button>';
+  h += '<button class="btn" id="bildirGit" style="margin-bottom:10px">Müşteri bildir</button>';
+  h += '<a class="btn ikinci" id="sunumGit" style="margin-bottom:14px;text-decoration:none" href="https://dogusportal.com/kibris-sunum.html#p=' + encodeURIComponent(S.token) + '" target="_blank" rel="noopener">Müşteriye Kıbrıs sunumu yap</a>';
   h += ms ? '<div class="grid3"><div class="say"><b>' + ms.length + '</b><span>Müşterim</span></div><div class="say"><b>' + (t ? t.satis : 0) + '</b><span>Satış</span></div><div class="say"><b>' + (t ? para(t.bekleyen) : '£0') + '</b><span>Bekleyen kazanç</span></div></div>' : yukleniyor();
   h += koruma;
   var son = (ms || []).slice(0, 3);
