@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050A30">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Partner">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>Kıbrıs Burda Partner</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#050A30;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font-family:inherit;font-size:16px}
+#app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+.top{padding:calc(env(safe-area-inset-top) + 14px) 18px 12px;display:flex;align-items:center;gap:12px;background:#050A30;position:sticky;top:0;z-index:5}
+.top .ad{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.top .ad b{color:#ff4b5c}
+.top .kim{margin-left:auto;font-size:13px;color:#aeb6e6;text-align:right;line-height:1.25}
+.top .kim button{background:none;border:0;color:#8f98cf;font-size:12px;padding:0;text-decoration:underline}
+main{flex:1;padding:6px 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:25px;margin:8px 2px 4px;line-height:1.2}
+.alt{color:#aeb6e6;font-size:14px;margin:0 2px 16px;line-height:1.45}
+.kart{background:#101a52;border-radius:16px;padding:16px;margin:0 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.say{background:#101a52;border-radius:14px;padding:14px 8px;text-align:center}
+.say b{display:block;font-size:26px;line-height:1.1;font-weight:700}
+.say span{font-size:12px;color:#aeb6e6}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:17px;background:#E11B22;color:#fff;text-align:center;cursor:pointer}
+.btn:disabled{opacity:.55}
+.btn.ikinci{background:#1c2870}
+.etiket{display:block;font-size:13px;color:#aeb6e6;margin:14px 2px 6px;font-weight:700}
+input,select,textarea{width:100%;background:#fff;color:#0a1030;border:2px solid transparent;border-radius:12px;padding:14px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:#ff4b5c}
+textarea{min-height:84px;resize:vertical}
+.onay{display:flex;gap:12px;align-items:flex-start;margin:16px 2px;font-size:14px;line-height:1.45;color:#dfe3ff}
+.onay input{width:24px;height:24px;flex:none;margin:0;accent-color:#E11B22}
+.mesaj{border-radius:14px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.45}
+.mesaj.iyi{background:#0e4d2f;color:#d9ffe9}
+.mesaj.kotu{background:#5a1420;color:#ffe3e6}
+.mesaj.not{background:#1c2870;color:#e6e9ff}
+.proje{padding:0;overflow:hidden}
+.proje .g{height:150px;background:#1c2870 center/cover no-repeat}
+.proje .i{padding:14px 16px 16px}
+.proje h3{margin:0 0 3px;font-size:18px}
+.proje .b{font-size:13px;color:#aeb6e6;margin-bottom:8px}
+.proje .f{font-size:20px;font-weight:700;margin:6px 0}
+.proje .f small{font-size:13px;font-weight:400;color:#aeb6e6}
+.proje .a{font-size:13px;line-height:1.45;color:#cfd5ff;margin:6px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:12px;background:#1c2870;border-radius:99px;padding:5px 10px;color:#dfe3ff}
+.chip.d-Yeni{background:#1c2870}.chip.d-Satış{background:#0e6b3f;color:#fff}.chip.d-İptal{background:#5a1420;color:#ffd5da}
+.chip.d-Arandı,.chip.d-Sunum{background:#3a2d78}.chip.d-Geziye{background:#6b4a0e}
+.m{display:flex;gap:12px;align-items:flex-start}
+.m .s{flex:1;min-width:0}
+.m .ad2{font-weight:700;font-size:16px}
+.m .ince{font-size:13px;color:#aeb6e6;margin-top:3px;line-height:1.4}
+.m .sag{text-align:right;font-size:13px;color:#aeb6e6}
+.m .sag b{display:block;font-size:17px;color:#fff}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0a1240;border-top:1px solid #1e2a78;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{background:none;border:0;color:#8f98cf;padding:9px 2px 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.ak{color:#fff}
+nav button.ak svg{stroke:#ff4b5c}
+.giris{padding:calc(env(safe-area-inset-top) + 44px) 22px 30px}
+.giris .logo{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px}
+.giris .logo b{color:#ff4b5c}
+.giris h1{font-size:30px}
+.bos{text-align:center;color:#aeb6e6;padding:34px 10px;line-height:1.5}
+.alt-not{font-size:12px;color:#7d86bd;text-align:center;margin:20px 0 4px;line-height:1.5}
+.ev{background:#101a52;border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.45;color:#dfe3ff}
+@media (min-width:700px){main{padding-top:14px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwnyN9V87vndjSd2KIohl2XO6h_gn72W8fGSvjHoaCjDETSbrAmOJQH3Dgx0OLrc8dO/exec';
+var S = { token: localStorage.getItem('paToken') || '', partner: null, sekme: 'ana', projeler: null, musteriler: null, toplam: null, koruma: 90, secili: '', mesaj: null, bekle: false };
+var $app = document.getElementById('app');
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function para(n, pb) { return (pb || '£') + Number(n || 0).toLocaleString('tr-TR'); }
+function tel0(t) { t = String(t || ''); return t.length === 10 ? '0' + t : t; }
+function tarih(ms) { return ms ? new Date(ms).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; }
+function kalanGun(ms) { return Math.max(0, Math.ceil((ms - Date.now()) / 86400000)); }
+function api(o) {
+  o.token = o.token || S.token;
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o), redirect: 'follow' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j && j.hata === 'oturum') { cikis(true); } return j; });
+}
+function cikis(sessiz) { localStorage.removeItem('paToken'); S.token = ''; S.partner = null; S.projeler = S.musteriler = null; draw(sessiz ? 'Oturum süresi doldu, lütfen yeniden giriş yapın.' : ''); }
+
+var IK = {
+  ana: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  projeler: '<path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/>',
+  bildir: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  musteriler: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
+  kazanc: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'
+};
+var SEKMELER = [['ana', 'Ana'], ['projeler', 'Projeler'], ['bildir', 'Bildir'], ['musteriler', 'Müşterilerim'], ['kazanc', 'Kazançlarım']];
+
+function draw(m) {
+  if (!S.token) { $app.innerHTML = girisHtml(m); var f = document.getElementById('gf'); if (f) f.onsubmit = giris; return; }
+  var h = '<div class="top"><div class="ad">KIBRIS <b>BURDA</b> PARTNER</div><div class="kim">' + esc((S.partner && S.partner.ofis) || '') + '<br><button id="cik">Çıkış</button></div></div><main>' + sekmeHtml() + '</main>';
+  h += '<nav><div>' + SEKMELER.map(function (s) { return '<button data-s="' + s[0] + '" class="' + (S.sekme === s[0] ? 'ak' : '') + '"><svg viewBox="0 0 24 24">' + IK[s[0]] + '</svg>' + s[1] + '</button>'; }).join('') + '</div></nav>';
+  $app.innerHTML = h;
+  document.getElementById('cik').onclick = function () { if (confirm('Çıkış yapılsın mı?')) cikis(); };
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) { b.onclick = function () { git(b.getAttribute('data-s')); }; });
+  baglan();
+}
+function git(s) { S.sekme = s; S.mesaj = s === 'bildir' ? S.mesaj : null; window.scrollTo(0, 0); yukle(s); draw(); }
+
+function girisHtml(m) {
+  return '<div class="giris"><div class="logo">KIBRIS <b>BURDA</b> PARTNER</div><h1>Partner girişi</h1><p class="alt">Size verilen telefon numarası ve 6 haneli şifre ile giriş yapın. Şifreniz yoksa merkez ekibimizden isteyin.</p>' +
+    (m ? '<div class="mesaj kotu">' + esc(m) + '</div>' : '') +
+    '<form id="gf"><label class="etiket" for="gt">Cep telefonu</label><input id="gt" type="tel" inputmode="tel" autocomplete="username" placeholder="05xx xxx xx xx" required>' +
+    '<label class="etiket" for="gp">Şifre</label><input id="gp" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="6 haneli şifre" required>' +
+    '<div style="height:18px"></div><button class="btn" type="submit" id="gb">Giriş yap</button></form><div class="alt-not">Bu uygulama yalnız davetli iş ortaklarına açıktır.</div></div>';
+}
+function giris(e) {
+  e.preventDefault();
+  var b = document.getElementById('gb'); b.disabled = true; b.textContent = 'Giriş yapılıyor…';
+  api({ ac: 'giris', token: '-', tel: document.getElementById('gt').value, pin: document.getElementById('gp').value }).then(function (j) {
+    if (j && j.ok) { S.token = j.token; S.partner = j.partner; S.koruma = j.koruma || 90; localStorage.setItem('paToken', j.token); S.sekme = 'ana'; yukle('ana'); draw(); }
+    else draw(j && j.hata === 'cok-deneme' ? 'Çok fazla hatalı deneme. Lütfen 15 dakika sonra tekrar deneyin.' : 'Telefon numarası ya da şifre hatalı.');
+  }).catch(function () { draw('Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'); });
+}
+
+function sekmeHtml() {
+  if (S.sekme === 'ana') return anaHtml();
+  if (S.sekme === 'projeler') return projelerHtml();
+  if (S.sekme === 'bildir') return bildirHtml();
+  if (S.sekme === 'musteriler') return musterilerHtml();
+  return kazancHtml();
+}
+function yukleniyor() { return '<div class="bos">Yükleniyor…</div>'; }
+
+function anaHtml() {
+  var ms = S.musteriler, t = S.toplam;
+  var koruma = '<div class="kart"><b>Müşteri koruması</b><div class="ince" style="color:#aeb6e6;font-size:14px;line-height:1.5;margin-top:6px">Bildirdiğiniz her müşteri adınıza <b style="color:#fff">' + S.koruma + ' gün</b> korunur. Aynı kişiyi başka bir ofis bildiremez; müşteri yalnızca sizin listenizde görünür.</div></div>';
+  var h = '<h1>Merhaba ' + esc(((S.partner && S.partner.yetkili) || '').split(' ')[0]) + '</h1><p class="alt">Müşterinizi bildirin, sunum, Kıbrıs gezisi ve satışı biz yürütelim.</p>';
+  h += '<button class="btn" id="bildirGit" style="margin-bottom:14px">Müşteri bildir</button>';
+  h += ms ? '<div class="grid3"><div class="say"><b>' + ms.length + '</b><span>Müşterim</span></div><div class="say"><b>' + (t ? t.satis : 0) + '</b><span>Satış</span></div><div class="say"><b>' + (t ? para(t.bekleyen) : '£0') + '</b><span>Bekleyen kazanç</span></div></div>' : yukleniyor();
+  h += koruma;
+  var son = (ms || []).slice(0, 3);
+  if (son.length) h += '<h1 style="font-size:18px;margin-top:20px">Son bildirimleriniz</h1>' + son.map(musteriKart).join('');
+  return h;
+}
+function projelerHtml() {
+  if (!S.projeler) return yukleniyor();
+  if (!S.projeler.length) return '<div class="bos">Şu anda listelenecek proje yok.</div>';
+  return '<h1>Projeler</h1><p class="alt">Güncel fiyatlar ve müsait daire sayıları. Müşteriniz için bir proje seçip bildirebilirsiniz.</p>' + S.projeler.map(function (p, i) {
+    return '<div class="kart proje">' + (p.gorsel ? '<div class="g" style="background-image:url(' + esc(p.gorsel) + ')"></div>' : '') + '<div class="i"><h3>' + esc(p.ad) + '</h3><div class="b">' + esc(p.bolge || 'Kuzey Kıbrıs') + '</div>' +
+      (p.minFiyat ? '<div class="f"><small>başlangıç </small>' + para(p.minFiyat, p.paraBirimi) + '</div>' : '') +
+      '<div class="chips">' + (p.musait ? '<span class="chip">' + p.musait + ' müsait daire</span>' : '') + (p.tipler || []).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      (p.aciklama ? '<div class="a">' + esc(p.aciklama) + '</div>' : '') + '<button class="btn ikinci pb" data-i="' + i + '">Bu proje için müşteri bildir</button></div></div>';
+  }).join('');
+}
+function bildirHtml() {
+  var secenek = '<option value="">Henüz karar vermedi / fark etmez</option>' + (S.projeler || []).map(function (p) { return '<option' + (S.secili === p.ad ? ' selected' : '') + '>' + esc(p.ad) + '</option>'; }).join('');
+  var m = S.mesaj ? '<div class="mesaj ' + S.mesaj.t + '">' + S.mesaj.m + '</div>' : '';
+  return '<h1>Müşteri bildir</h1><p class="alt">Bildirdiğiniz müşteri ' + S.koruma + ' gün boyunca sizin adınıza korunur.</p>' + m +
+    '<form id="bf"><label class="etiket" for="bad">Müşterinin adı soyadı</label><input id="bad" autocomplete="off" required>' +
+    '<label class="etiket" for="btel">Müşterinin cep telefonu</label><input id="btel" type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="off" required>' +
+    '<label class="etiket" for="bpr">İlgilendiği proje</label><select id="bpr">' + secenek + '</select>' +
+    '<label class="etiket" for="bbu">Yaklaşık bütçe (isteğe bağlı)</label><input id="bbu" placeholder="Örn. 150.000 £" autocomplete="off">' +
+    '<label class="etiket" for="bno">Not (isteğe bağlı)</label><textarea id="bno" placeholder="Yatırım mı, oturum mu? Ne zaman gezebilir?"></textarea>' +
+    '<label class="onay"><input type="checkbox" id="bon"><span>Müşteriden, iletişim bilgilerinin RE/MAX Doğuş ile paylaşılması ve kendisiyle iletişime geçilmesi için izin aldım.</span></label>' +
+    '<button class="btn" id="bb" type="submit">Bildir</button></form>';
+}
+function musteriKart(m) {
+  var d = String(m.durum).split(' ')[0];
+  return '<div class="kart"><div class="m"><div class="s"><div class="ad2">' + esc(m.ad) + '</div><div class="ince">' + esc(m.proje || 'Proje seçilmedi') + '<br>' + esc(tel0(m.telefon)) + '</div>' +
+    '<div class="chips"><span class="chip d-' + esc(d) + '">' + esc(m.durum) + '</span>' + (m.durum !== 'Satış' && m.durum !== 'İptal' ? (m.korumaAktif ? '<span class="chip">Korumada · ' + kalanGun(m.koruma) + ' gün</span>' : '<span class="chip">Koruma sona erdi</span>') : '') + '</div></div>' +
+    '<div class="sag">' + esc(tarih(m.kayit)) + '</div></div></div>';
+}
+function musterilerHtml() {
+  if (!S.musteriler) return yukleniyor();
+  if (!S.musteriler.length) return '<h1>Müşterilerim</h1><div class="bos">Henüz müşteri bildirmediniz.<br><br><button class="btn" id="bildirGit">İlk müşterinizi bildirin</button></div>';
+  return '<h1>Müşterilerim</h1><p class="alt">Yalnız sizin bildirdiğiniz müşteriler görünür.</p>' + S.musteriler.map(musteriKart).join('');
+}
+function kazancHtml() {
+  if (!S.musteriler) return yukleniyor();
+  var t = S.toplam, sat = S.musteriler.filter(function (m) { return m.durum === 'Satış'; });
+  var h = '<h1>Kazançlarım</h1><p class="alt">Satışlar tamamlandıkça ve faturalaştıkça hak edişleriniz burada görünür.</p>';
+  h += '<div class="grid3" style="grid-template-columns:1fr 1fr"><div class="say"><b>' + para(t.bekleyen) + '</b><span>Ödeme bekleyen</span></div><div class="say"><b>' + para(t.odenen) + '</b><span>Ödenen</span></div></div>';
+  if (!sat.length) return h + '<div class="bos">Henüz tamamlanan satış yok.<br>Müşterileriniz satışa dönüştüğünde burada göreceksiniz.</div>';
+  return h + sat.map(function (m) {
+    return '<div class="kart"><div class="m"><div class="s"><div class="ad2">' + esc(m.ad) + '</div><div class="ince">' + esc(m.proje) + '<br>Satış bedeli ' + para(m.satisTutar, m.paraBirimi) + '</div></div><div class="sag"><b>' + (m.kazanc ? para(m.kazanc, m.paraBirimi) : 'Hesaplanıyor') + '</b>' + (m.odendi ? 'Ödendi' : 'Ödeme bekliyor') + '</div></div></div>';
+  }).join('');
+}
+
+function baglan() {
+  var bg = document.getElementById('bildirGit'); if (bg) bg.onclick = function () { S.secili = ''; git('bildir'); };
+  Array.prototype.forEach.call(document.querySelectorAll('.pb'), function (b) { b.onclick = function () { S.secili = S.projeler[+b.getAttribute('data-i')].ad; S.mesaj = null; git('bildir'); }; });
+  var f = document.getElementById('bf'); if (f) f.onsubmit = bildir;
+}
+function bildir(e) {
+  e.preventDefault();
+  var b = document.getElementById('bb'); b.disabled = true; b.textContent = 'Gönderiliyor…';
+  var tel = document.getElementById('btel').value;
+  if (!document.getElementById('bon').checked) { S.mesaj = { t: 'kotu', m: 'Devam etmek için müşteriden izin aldığınızı onaylayın.' }; return kalicı(); }
+  api({ ac: 'bildir', ad: document.getElementById('bad').value, tel: tel, proje: document.getElementById('bpr').value, butce: document.getElementById('bbu').value, not: document.getElementById('bno').value, onay: true }).then(function (j) {
+    if (j && j.ok) { S.mesaj = { t: 'iyi', m: '<b>Müşteri kaydedildi.</b> ' + S.koruma + ' gün boyunca adınıza korunur. Merkez ekibimiz en kısa sürede sizinle iletişime geçecek.' }; S.musteriler = null; yukle('musteriler'); S.secili = ''; draw(); document.getElementById('bf').reset(); }
+    else { var m = { bilgi: 'Ad soyad ve 10 haneli telefon numarasını kontrol edin.', onay: 'Müşteriden izin aldığınızı onaylayın.', 'zaten-sizde': 'Bu müşteriyi daha önce zaten siz bildirmişsiniz; Müşterilerim bölümünde görebilirsiniz.', cakisma: 'Bu kişi sistemde başka bir kayıtla çakışıyor. Merkez ekibimiz durumu inceleyip sizinle iletişime geçecek.', mesgul: 'Sistem şu an yoğun, lütfen birkaç saniye sonra tekrar deneyin.' }[j && j.hata] || 'Kaydedilemedi, lütfen tekrar deneyin.';
+      S.mesaj = { t: j && j.hata === 'cakisma' ? 'not' : 'kotu', m: m }; kalicı(); }
+  }).catch(function () { S.mesaj = { t: 'kotu', m: 'Bağlantı kurulamadı. Müşteri kaydedilmedi, tekrar deneyin.' }; kalicı(); });
+  function kalicı() { var a = document.getElementById('bad').value, p = document.getElementById('bpr').value, bu = document.getElementById('bbu').value, no = document.getElementById('bno').value; draw(); document.getElementById('bad').value = a; document.getElementById('btel').value = tel; document.getElementById('bpr').value = p; document.getElementById('bbu').value = bu; document.getElementById('bno').value = no; }
+}
+
+function yukle(s) {
+  if (!S.token) return;
+  if ((s === 'projeler' || s === 'bildir') && !S.projeler) api({ ac: 'projeler' }).then(function (j) { if (j && j.ok) { S.projeler = j.projeler; if (S.sekme === s) draw(); } });
+  if ((s === 'ana' || s === 'musteriler' || s === 'kazanc') && !S.musteriler) api({ ac: 'musterilerim' }).then(function (j) { if (j && j.ok) { S.musteriler = j.musteriler; S.toplam = j.toplam; draw(); } });
+  if (s === 'bildir') api({ ac: 'musterilerim' }).then(function (j) { if (j && j.ok) { S.musteriler = j.musteriler; S.toplam = j.toplam; } });
+}
+function basla() {
+  if (!S.token) { draw(); return; }
+  api({ ac: 'ben' }).then(function (j) { if (j && j.ok) { S.partner = j.partner; S.koruma = j.koruma || 90; draw(); yukle('ana'); } }).catch(function () { draw(); });
+  S.partner = { ofis: '', yetkili: '' }; draw();
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+basla();
+</script>
+</body>
+</html>

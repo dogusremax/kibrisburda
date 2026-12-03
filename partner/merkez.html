@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Partner Merkez Paneli</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3fa;color:#0a1030;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+.ust{background:#050A30;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 0;position:sticky;top:0;z-index:5}
+.ust .r{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ust b.l{font-size:13px;letter-spacing:.14em;text-transform:uppercase}.ust b.l i{color:#ff4b5c;font-style:normal}
+.ust .k{margin-left:auto;font-size:13px;color:#aeb6e6}
+.sek{display:flex;gap:4px;overflow-x:auto}
+.sek button{background:none;border:0;color:#aeb6e6;padding:10px 14px;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap}
+.sek button.ak{color:#fff;border-color:#ff4b5c}
+main{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+.kart{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(10,16,48,.08)}
+.sat{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.sat .s{flex:1;min-width:200px}
+.ad{font-weight:700;font-size:16px}.ince{font-size:13px;color:#59618f;line-height:1.5;margin-top:2px}
+.chip{display:inline-block;font-size:12px;background:#e6e9fb;border-radius:99px;padding:4px 10px;margin:4px 4px 0 0;font-weight:700}
+.chip.s{background:#d4f3e1;color:#0e5a35}.chip.i{background:#fbd9de;color:#8a1426}.chip.u{background:#fff0c2;color:#6b4a0e}
+input,select,textarea{border:1.5px solid #c9cfe8;border-radius:10px;padding:10px;background:#fff;width:100%}
+.alan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.alan label{font-size:12px;color:#59618f;font-weight:700;display:block;margin-bottom:3px}
+.b{border:0;border-radius:10px;padding:11px 16px;font-weight:700;background:#E11B22;color:#fff;cursor:pointer}
+.b.g{background:#e6e9fb;color:#0a1030}
+.mesaj{background:#fff0c2;border-radius:12px;padding:12px 14px;margin:0 0 12px;line-height:1.5}
+.pin{font-size:28px;letter-spacing:.2em;font-weight:700}
+.ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.ozet div{background:#fff;border-radius:12px;padding:12px;text-align:center}.ozet b{display:block;font-size:24px}.ozet span{font-size:12px;color:#59618f}
+.giris{max-width:360px;margin:12vh auto;padding:0 18px}.giris h1{font-size:22px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwnyN9V87vndjSd2KIohl2XO6h_gn72W8fGSvjHoaCjDETSbrAmOJQH3Dgx0OLrc8dO/exec';
+var S = { pin: sessionStorage.getItem('mpin') || '', v: null, sekme: 'musteriler', mesaj: '', filtre: 'hepsi' };
+var $a = document.getElementById('app');
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function para(n, pb) { return (pb || '£') + Number(n || 0).toLocaleString('tr-TR'); }
+function tel0(t) { t = String(t || ''); return t.length === 10 ? '0' + t : t; }
+function tarih(ms) { return ms ? new Date(ms).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'; }
+function api(o) { o.pin = S.pin; return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o), redirect: 'follow' }).then(function (r) { return r.json(); }); }
+function yukle() { return api({ ac: 'm_liste' }).then(function (j) { if (j && j.ok) { S.v = j; draw(); } else { sessionStorage.removeItem('mpin'); S.pin = ''; S.v = null; draw('PIN hatalı.'); } }).catch(function () { draw('Bağlantı kurulamadı.'); }); }
+function draw(hata) {
+  if (!S.v) { $a.innerHTML = '<div class="giris"><h1>Partner Merkez Paneli</h1>' + (hata ? '<div class="mesaj">' + esc(hata) + '</div>' : '') + '<form id="f"><input id="p" type="password" inputmode="numeric" maxlength="6" placeholder="Broker PIN" autocomplete="current-password"><div style="height:12px"></div><button class="b" style="width:100%">Giriş</button></form></div>';
+    document.getElementById('f').onsubmit = function (e) { e.preventDefault(); S.pin = document.getElementById('p').value; sessionStorage.setItem('mpin', S.pin); yukle(); }; return; }
+  var v = S.v, h = '<div class="ust"><div class="r"><b class="l">Kıbrıs <i>Burda</i> Partner · Merkez</b><span class="k">' + esc(v.kim) + '</span></div><div class="sek">' +
+    [['musteriler', 'Müşteriler (' + v.musteriler.length + ')'], ['ofisler', 'Ofisler (' + v.partnerler.length + ')'], ['cakisma', 'Çakışmalar (' + v.cakismalar.length + ')']].map(function (s) { return '<button data-s="' + s[0] + '" class="' + (S.sekme === s[0] ? 'ak' : '') + '">' + s[1] + '</button>'; }).join('') + '</div></div><main>';
+  if (S.mesaj) h += '<div class="mesaj">' + S.mesaj + '</div>';
+  h += S.sekme === 'musteriler' ? musteriler() : S.sekme === 'ofisler' ? ofisler() : cakisma();
+  $a.innerHTML = h + '</main>';
+  Array.prototype.forEach.call(document.querySelectorAll('.sek button'), function (b) { b.onclick = function () { S.sekme = b.getAttribute('data-s'); S.mesaj = ''; draw(); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mk]'), function (b) { b.onclick = function () { musteriKaydet(b.getAttribute('data-mk')); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pin]'), function (b) { b.onclick = function () { if (confirm('Bu ofisin şifresi yenilensin mi? Eski şifre çalışmaz.')) api({ ac: 'm_pinYenile', id: b.getAttribute('data-pin') }).then(function (j) { if (j.ok) { S.mesaj = 'Yeni şifre: <span class="pin">' + esc(j.pin) + '</span><br>Bu şifre yalnız şimdi görünür; ofise iletin.'; yukle(); } }); }; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pg]'), function (b) { b.onclick = function () { var id = b.getAttribute('data-pg'); api({ ac: 'm_partnerGuncelle', id: id, oran: document.getElementById('or' + id).value, durum: document.getElementById('du' + id).value }).then(function () { S.mesaj = 'Ofis güncellendi.'; yukle(); }); }; });
+  var pf = document.getElementById('pf'); if (pf) pf.onsubmit = function (e) { e.preventDefault(); api({ ac: 'm_partnerEkle', ofis: val('pfo'), yetkili: val('pfy'), tel: val('pft'), email: val('pfe'), sehir: val('pfs'), oran: val('pfr') }).then(function (j) {
+    if (j.ok) { S.mesaj = 'Ofis eklendi. Giriş şifresi: <span class="pin">' + esc(j.pin) + '</span><br>Bu şifre yalnız şimdi görünür; ofise siz iletin (otomatik mesaj gönderilmedi).'; yukle(); }
+    else { S.mesaj = j.hata === 'var' ? 'Bu telefon numarası zaten kayıtlı.' : 'Bilgileri kontrol edin (telefon 10 haneli olmalı).'; draw(); } }); };
+  var fl = document.getElementById('fl'); if (fl) fl.onchange = function () { S.filtre = fl.value; draw(); };
+}
+function val(id) { return document.getElementById(id).value; }
+function musteriler() {
+  var v = S.v, ms = v.musteriler, say = function (d) { return ms.filter(function (m) { return m.durum === d; }).length; };
+  var bekleyen = ms.filter(function (m) { return m.durum === 'Satış' && !m.odendi; }).reduce(function (a, m) { return a + m.kazanc; }, 0);
+  var h = '<div class="ozet"><div><b>' + ms.length + '</b><span>Toplam müşteri</span></div><div><b>' + say('Yeni') + '</b><span>Yeni (aranmadı)</span></div><div><b>' + say('Satış') + '</b><span>Satış</span></div><div><b>' + para(bekleyen) + '</b><span>Partnere ödenecek</span></div></div>';
+  h += '<select id="fl" style="margin-bottom:10px"><option value="hepsi">Tüm durumlar</option>' + v.durumlar.map(function (d) { return '<option' + (S.filtre === d ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select>';
+  var l = ms.filter(function (m) { return S.filtre === 'hepsi' || m.durum === S.filtre; });
+  if (!l.length) return h + '<div class="kart">Kayıt yok.</div>';
+  return h + l.map(function (m) {
+    var s = m.durum === 'Satış';
+    return '<div class="kart"><div class="sat"><div class="s"><div class="ad">' + esc(m.ad) + ' · ' + esc(tel0(m.telefon)) + '</div><div class="ince">' + esc(m.ofis) + ' · ' + esc(m.proje || 'proje yok') + ' · bütçe: ' + esc(m.butce || '—') + '<br>Kayıt ' + tarih(m.kayit) + ' · koruma bitişi ' + tarih(m.koruma) + (m.not ? '<br>Not: ' + esc(m.not) : '') + '</div></div>' +
+      '<span class="chip ' + (s ? 's' : m.durum === 'İptal' ? 'i' : m.durum === 'Yeni' ? 'u' : '') + '">' + esc(m.durum) + '</span></div>' +
+      '<div class="alan"><div><label>Durum</label><select id="d' + m.id + '">' + v.durumlar.map(function (d) { return '<option' + (d === m.durum ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></div>' +
+      '<div><label>Satış bedeli (£)</label><input id="t' + m.id + '" type="number" value="' + esc(m.satisTutar) + '"></div>' +
+      '<div><label>Hizmet bedeli %</label><input id="h' + m.id + '" type="number" step="0.1" value="' + esc(m.hizmetOran) + '" placeholder="15 / 18 / 20"></div>' +
+      '<div><label>Partner payı %</label><input id="o' + m.id + '" type="number" value="' + esc(m.partnerOran) + '" placeholder="ofisten"></div>' +
+      '<div><label>Koruma uzat (gün)</label><input id="k' + m.id + '" type="number" value="" placeholder="0"></div>' +
+      '<div style="grid-column:1/-1"><label>Merkez notu</label><input id="n' + m.id + '" value="' + esc(m.merkezNot) + '"></div></div>' +
+      '<div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="b" data-mk="' + m.id + '">Kaydet</button>' + (s ? '<label style="font-size:14px"><input type="checkbox" id="od' + m.id + '" style="width:auto"' + (m.odendi ? ' checked' : '') + '> Partnere ödendi</label><span class="ince">Partner kazancı: <b>' + (m.kazanc ? para(m.kazanc, m.paraBirimi) : 'hesaplanmadı') + '</b></span>' : '') + '</div></div>';
+  }).join('');
+}
+function musteriKaydet(id) {
+  var g = function (p) { var e = document.getElementById(p + id); return e ? e.value : ''; };
+  api({ ac: 'm_musteriGuncelle', id: id, durum: g('d'), satisTutar: g('t'), hizmetOran: g('h'), partnerOran: g('o'), korumaUzat: g('k'), merkezNot: g('n'), odendi: document.getElementById('od' + id) ? document.getElementById('od' + id).checked : false })
+    .then(function (j) { S.mesaj = j.ok ? 'Kaydedildi.' : 'Kaydedilemedi.'; yukle(); });
+}
+function ofisler() {
+  var v = S.v;
+  var h = '<div class="kart"><div class="ad" style="margin-bottom:8px">Yeni ofis ekle</div><form id="pf"><div class="alan"><div><label>Ofis adı</label><input id="pfo" required></div><div><label>Yetkili adı soyadı</label><input id="pfy" required></div><div><label>Cep telefonu (giriş adı)</label><input id="pft" type="tel" required></div><div><label>E-posta</label><input id="pfe" type="email"></div><div><label>Şehir / ilçe</label><input id="pfs"></div><div><label>Partner payı % (hizmet bedelinden)</label><input id="pfr" type="number" placeholder="50"></div></div><div style="margin-top:10px"><button class="b">Ofisi ekle ve şifre üret</button></div></form></div>';
+  return h + v.partnerler.map(function (p) {
+    return '<div class="kart"><div class="sat"><div class="s"><div class="ad">' + esc(p.ofis) + '</div><div class="ince">' + esc(p.yetkili) + ' · ' + esc(tel0(p.telefon)) + (p.email ? ' · ' + esc(p.email) : '') + (p.sehir ? ' · ' + esc(p.sehir) : '') + '<br>Kayıt ' + tarih(p.kayit) + ' · son giriş ' + tarih(p.sonGiris) + ' · ' + v.musteriler.filter(function (m) { return m.partnerId === p.id; }).length + ' müşteri</div></div></div>' +
+      '<div class="alan"><div><label>Partner payı %</label><input id="or' + p.id + '" type="number" value="' + p.oran + '"></div><div><label>Durum</label><select id="du' + p.id + '"><option' + (p.durum === 'aktif' ? ' selected' : '') + '>aktif</option><option' + (p.durum === 'pasif' ? ' selected' : '') + '>pasif</option></select></div></div>' +
+      '<div style="display:flex;gap:10px;margin-top:10px"><button class="b" data-pg="' + p.id + '">Kaydet</button><button class="b g" data-pin="' + p.id + '">Şifreyi yenile</button></div></div>';
+  }).join('') || h;
+}
+function cakisma() {
+  var c = S.v.cakismalar;
+  return '<div class="mesaj">Başka bir ofisin korumasındaki müşteriyi bildirmeye çalışan ofisler. İlk kayıt sahibi korunur; hakem sizsiniz.</div>' + (c.length ? c.map(function (x) { return '<div class="kart"><div class="ad">' + esc(x.kim) + '</div><div class="ince">' + tarih(x.tarih) + '<br>' + esc(x.detay) + '</div></div>'; }).join('') : '<div class="kart">Çakışma yok.</div>');
+}
+if (S.pin) yukle(); else draw();
+</script>
+</body>
+</html>
