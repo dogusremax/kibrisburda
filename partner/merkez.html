@@ -39,7 +39,7 @@ input,select,textarea{border:1.5px solid #c9cfe8;border-radius:10px;padding:10px
 <div id="app"></div>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbwnyN9V87vndjSd2KIohl2XO6h_gn72W8fGSvjHoaCjDETSbrAmOJQH3Dgx0OLrc8dO/exec';
-var S = { pin: sessionStorage.getItem('mpin') || '', v: null, sekme: 'musteriler', mesaj: '', filtre: 'hepsi' };
+var S = { pin: sessionStorage.getItem('mpin') || '', v: null, sekme: 'basvurular', mesaj: '', filtre: 'hepsi' };
 var $a = document.getElementById('app');
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function para(n, pb) { return (pb || '£') + Number(n || 0).toLocaleString('tr-TR'); }
@@ -51,9 +51,9 @@ function draw(hata) {
   if (!S.v) { $a.innerHTML = '<div class="giris"><h1>Partner Merkez Paneli</h1>' + (hata ? '<div class="mesaj">' + esc(hata) + '</div>' : '') + '<form id="f"><input id="p" type="password" inputmode="numeric" maxlength="6" placeholder="Broker PIN" autocomplete="current-password"><div style="height:12px"></div><button class="b" style="width:100%">Giriş</button></form></div>';
     document.getElementById('f').onsubmit = function (e) { e.preventDefault(); S.pin = document.getElementById('p').value; sessionStorage.setItem('mpin', S.pin); yukle(); }; return; }
   var v = S.v, h = '<div class="ust"><div class="r"><b class="l">Kıbrıs <i>Burda</i> Partner · Merkez</b><span class="k">' + esc(v.kim) + '</span></div><div class="sek">' +
-    [['musteriler', 'Müşteriler (' + v.musteriler.length + ')'], ['ofisler', 'Ofisler (' + v.partnerler.length + ')'], ['cakisma', 'Çakışmalar (' + v.cakismalar.length + ')']].map(function (s) { return '<button data-s="' + s[0] + '" class="' + (S.sekme === s[0] ? 'ak' : '') + '">' + s[1] + '</button>'; }).join('') + '</div></div><main>';
+    [['basvurular', 'Başvurular (' + (v.basvurular || []).filter(function (x) { return x.durum === 'Yeni'; }).length + ')'], ['musteriler', 'Müşteriler (' + v.musteriler.length + ')'], ['ofisler', 'Ofisler (' + v.partnerler.length + ')'], ['cakisma', 'Çakışmalar (' + v.cakismalar.length + ')']].map(function (s) { return '<button data-s="' + s[0] + '" class="' + (S.sekme === s[0] ? 'ak' : '') + '">' + s[1] + '</button>'; }).join('') + '</div></div><main>';
   if (S.mesaj) h += '<div class="mesaj">' + S.mesaj + '</div>';
-  h += S.sekme === 'musteriler' ? musteriler() : S.sekme === 'ofisler' ? ofisler() : cakisma();
+  h += S.sekme === 'basvurular' ? basvurular() : S.sekme === 'musteriler' ? musteriler() : S.sekme === 'ofisler' ? ofisler() : cakisma();
   $a.innerHTML = h + '</main>';
   Array.prototype.forEach.call(document.querySelectorAll('.sek button'), function (b) { b.onclick = function () { S.sekme = b.getAttribute('data-s'); S.mesaj = ''; draw(); }; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-mk]'), function (b) { b.onclick = function () { musteriKaydet(b.getAttribute('data-mk')); }; });
@@ -62,9 +62,20 @@ function draw(hata) {
   var pf = document.getElementById('pf'); if (pf) pf.onsubmit = function (e) { e.preventDefault(); api({ ac: 'm_partnerEkle', ofis: val('pfo'), yetkili: val('pfy'), tel: val('pft'), email: val('pfe'), sehir: val('pfs'), oran: val('pfr') }).then(function (j) {
     if (j.ok) { S.mesaj = 'Ofis eklendi. Giriş şifresi: <span class="pin">' + esc(j.pin) + '</span><br>Bu şifre yalnız şimdi görünür; ofise siz iletin (otomatik mesaj gönderilmedi).'; yukle(); }
     else { S.mesaj = j.hata === 'var' ? 'Bu telefon numarası zaten kayıtlı.' : 'Bilgileri kontrol edin (telefon 10 haneli olmalı).'; draw(); } }); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bk]'), function (b) { b.onclick = function () { var id = b.getAttribute('data-bk'); api({ ac: 'm_basvuruGuncelle', id: id, durum: document.getElementById('bd' + id).value, merkezNot: document.getElementById('bn' + id).value }).then(function (j) { S.mesaj = j.ok ? 'Başvuru güncellendi.' : 'Kaydedilemedi.'; yukle(); }); }; });
   var fl = document.getElementById('fl'); if (fl) fl.onchange = function () { S.filtre = fl.value; draw(); };
 }
 function val(id) { return document.getElementById(id).value; }
+function basvurular() {
+  var v = S.v, l = v.basvurular || [];
+  var h = '<div class="mesaj">Davet sayfasından (kibrisburda.com/partner/basvuru.html) gelen ofis başvuruları. Otomatik mesaj gitmez; adayı siz arayın.</div>';
+  if (!l.length) return h + '<div class="kart">Henüz başvuru yok.</div>';
+  return h + l.map(function (x) {
+    return '<div class="kart"><div class="sat"><div class="s"><div class="ad">' + esc(x.ofis) + '</div><div class="ince">' + esc(x.yetkili) + ' · <a href="tel:' + esc(tel0(x.telefon)) + '">' + esc(tel0(x.telefon)) + '</a>' + (x.email ? ' · ' + esc(x.email) : '') + '<br>' + esc(x.semt) + ' · ' + esc(x.danismanSayisi) + ' danışman · yatırımcı müşteri: <b>' + esc(x.yatirimci || '—') + '</b><br>Başvuru ' + tarih(x.kayit) + (x.kaynak ? ' · kaynak: ' + esc(x.kaynak) : '') + '</div></div><span class="chip ' + (x.durum === 'Yeni' ? 'u' : x.durum === 'Partner oldu' ? 's' : x.durum === 'Uygun değil' ? 'i' : '') + '">' + esc(x.durum) + '</span></div>' +
+      '<div class="alan"><div><label>Durum</label><select id="bd' + x.id + '">' + v.basvuruDurumlar.map(function (d) { return '<option' + (d === x.durum ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></div><div style="grid-column:span 2"><label>Not</label><input id="bn' + x.id + '" value="' + esc(x.merkezNot) + '"></div></div>' +
+      '<div style="margin-top:10px"><button class="b" data-bk="' + x.id + '">Kaydet</button></div></div>';
+  }).join('');
+}
 function musteriler() {
   var v = S.v, ms = v.musteriler, say = function (d) { return ms.filter(function (m) { return m.durum === d; }).length; };
   var bekleyen = ms.filter(function (m) { return m.durum === 'Satış' && !m.odendi; }).reduce(function (a, m) { return a + m.kazanc; }, 0);
