@@ -82,7 +82,7 @@ nav button.ak svg{stroke:#ff4b5c}
 <div id="app"></div>
 <script>
 var API = 'https://script.google.com/macros/s/AKfycbwnyN9V87vndjSd2KIohl2XO6h_gn72W8fGSvjHoaCjDETSbrAmOJQH3Dgx0OLrc8dO/exec';
-var S = { token: localStorage.getItem('paToken') || '', partner: null, sekme: 'ana', projeler: null, musteriler: null, toplam: null, koruma: 90, secili: '', mesaj: null, bekle: false };
+var S = { token: localStorage.getItem('paToken') || '', partner: null, sekme: 'ana', projeler: null, musteriler: null, toplam: null, koruma: 365, secili: '', mesaj: null, bekle: false };
 var $app = document.getElementById('app');
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function para(n, pb) { return (pb || '£') + Number(n || 0).toLocaleString('tr-TR'); }
@@ -128,7 +128,7 @@ function giris(e) {
   e.preventDefault();
   var b = document.getElementById('gb'); b.disabled = true; b.textContent = 'Giriş yapılıyor…';
   api({ ac: 'giris', token: '-', tel: document.getElementById('gt').value, pin: document.getElementById('gp').value }).then(function (j) {
-    if (j && j.ok) { S.token = j.token; S.partner = j.partner; S.koruma = j.koruma || 90; localStorage.setItem('paToken', j.token); S.sekme = 'ana'; yukle('ana'); draw(); }
+    if (j && j.ok) { S.token = j.token; S.partner = j.partner; S.koruma = j.koruma || 365; localStorage.setItem('paToken', j.token); S.sekme = 'ana'; yukle('ana'); draw(); }
     else draw(j && j.hata === 'cok-deneme' ? 'Çok fazla hatalı deneme. Lütfen 15 dakika sonra tekrar deneyin.' : 'Telefon numarası ya da şifre hatalı.');
   }).catch(function () { draw('Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.'); });
 }
@@ -224,7 +224,7 @@ function yukle(s) {
 }
 function basla() {
   if (!S.token) { draw(); return; }
-  api({ ac: 'ben' }).then(function (j) { if (j && j.ok) { S.partner = j.partner; S.koruma = j.koruma || 90; draw(); yukle('ana'); } }).catch(function () { draw(); });
+  api({ ac: 'ben' }).then(function (j) { if (j && j.ok) { S.partner = j.partner; S.koruma = j.koruma || 365; draw(); yukle('ana'); } }).catch(function () { draw(); });
   S.partner = { ofis: '', yetkili: '' }; draw();
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
